@@ -21,7 +21,10 @@ and all sound effects are generated in the browser.
 | Host PC | Windows 10/11, [Node.js LTS](https://nodejs.org) (install once, default options), a web browser, Wi-Fi or a phone hotspot |
 | Players | Any modern browser on the same Wi-Fi: Chrome or Edge on Windows, Chrome on Android, Safari on iPhone, Firefox, etc. |
 
-No `npm install` is needed: the server uses only built-in Node modules.
+**There is no `requirements.txt` and you do not need to install any packages.**
+The game needs only Node.js (18 or newer). Do **not** run `pip` or `npm install`:
+the server uses only built-in Node modules, and all graphics and sounds are
+created in the browser. Nothing is downloaded when you play.
 
 ---
 
