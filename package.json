@@ -1,0 +1,17 @@
+{
+  "name": "orb-rush-lan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Orb Rush - offline LAN party arena game for 2-8 players. Zero dependencies.",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js --open",
+    "serve": "node server/server.js",
+    "test": "node tools/test-rules.js && node tools/test-multiplayer.js",
+    "test:rules": "node tools/test-rules.js",
+    "test:multiplayer": "node tools/test-multiplayer.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

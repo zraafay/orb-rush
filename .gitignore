@@ -1,0 +1,12 @@
+# Temp and local files (not part of the game)
+node_modules/
+.freebuff/
+*.log
+npm-debug.log*
+.env
+.env.*
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
+*.bak

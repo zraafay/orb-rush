@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#070b18">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <title>Orb Rush — LAN Party Arena</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25' r='75%25'%3E%3Cstop offset='0' stop-color='%23bfeaff'/%3E%3Cstop offset='0.5' stop-color='%234dc9ff'/%3E%3Cstop offset='1' stop-color='%232a55c8'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23070b18'/%3E%3Ccircle cx='32' cy='32' r='19' fill='url(%23g)'/%3E%3Ccircle cx='26' cy='29' r='5' fill='%23fff'/%3E%3Ccircle cx='38' cy='29' r='5' fill='%23fff'/%3E%3Ccircle cx='27' cy='30' r='2.4' fill='%23101426'/%3E%3Ccircle cx='39' cy='30' r='2.4' fill='%23101426'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============================== MAIN MENU ============================== -->
+  <section class="screen active" id="scr-menu">
+    <div class="menu-wrap">
+      <div class="logo">
+        <div class="logo-orb" aria-hidden="true"><i></i><i></i></div>
+        <h1>ORB<span>RUSH</span></h1>
+        <p class="tagline">Local Wi-Fi party arena · 2–8 players</p>
+      </div>
+      <nav class="menu-btns" aria-label="Main menu">
+        <button class="btn btn-primary btn-lg" data-go="host">Host Game</button>
+        <button class="btn btn-secondary btn-lg" data-go="join">Join Game</button>
+        <button class="btn btn-ghost" data-go="settings">Settings</button>
+        <button class="btn btn-ghost" data-go="howto">How to Play</button>
+      </nav>
+      <p class="server-line" id="menu-server-line">Checking local server…</p>
+      <p class="version-line">v1.0 · Runs fully offline · No internet needed</p>
+    </div>
+  </section>
+
+  <!-- ============================== HOST ============================== -->
+  <section class="screen" id="scr-host">
+    <div class="panel">
+      <button class="back" data-go="menu">← Back</button>
+      <h2>Host a Game</h2>
+      <p class="hint">Your PC is the game server. Friends on the same Wi-Fi join with the address below.</p>
+      <label class="field"><span>Your name</span>
+        <input id="host-name" type="text" maxlength="16" autocomplete="nickname" autocapitalize="words" placeholder="Enter your name">
+      </label>
+      <div class="addr-card">
+        <div class="addr-label">Share this address with players on your Wi-Fi</div>
+        <div class="addr-big" id="host-url">—</div>
+        <button class="btn btn-small btn-secondary" id="host-copy" type="button">Copy address</button>
+        <div class="addr-more" id="host-alts"></div>
+        <div class="addr-note">Port <b id="host-port">3000</b> · Same Wi-Fi required · If Windows asks about the firewall, allow <b>Private networks</b>.</div>
+      </div>
+      <div class="error hidden" id="host-error"></div>
+      <button class="btn btn-primary btn-lg" id="host-create" type="button">Create Lobby</button>
+      <p class="hint">Tip: if players cannot connect, see the Troubleshooting section in README.md.</p>
+    </div>
+  </section>
+
+  <!-- ============================== JOIN ============================== -->
+  <section class="screen" id="scr-join">
+    <div class="panel">
+      <button class="back" data-go="menu">← Back</button>
+      <h2>Join a Game</h2>
+      <p class="hint">Ask the host for the address shown on their screen, for example <b>192.168.1.105</b>.</p>
+      <div class="row">
+        <label class="field grow"><span>Host address (IP)</span>
+          <input id="join-ip" type="text" inputmode="decimal" placeholder="192.168.1.105" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false">
+        </label>
+        <label class="field narrow"><span>Port</span>
+          <input id="join-port" type="text" inputmode="numeric" placeholder="3000" maxlength="5" autocomplete="off">
+        </label>
+      </div>
+      <label class="field"><span>Your name</span>
+        <input id="join-name" type="text" maxlength="16" autocomplete="nickname" autocapitalize="words" placeholder="Enter your name">
+      </label>
+      <div class="error hidden" id="join-error"></div>
+      <div class="status hidden" id="join-status"><span class="spinner"></span><span id="join-status-text">Connecting…</span></div>
+      <button class="btn btn-primary btn-lg" id="join-connect" type="button">Connect</button>
+    </div>
+  </section>
+
+  <!-- ============================== SETTINGS ============================== -->
+  <section class="screen" id="scr-settings">
+    <div class="panel">
+      <button class="back" data-go="menu">← Back</button>
+      <h2>Settings</h2>
+      <label class="field"><span>Your name (used for Host and Join)</span>
+        <input id="set-name" type="text" maxlength="16" autocomplete="nickname" autocapitalize="words" placeholder="Enter your name">
+      </label>
+      <div class="field">
+        <span>Sound effects</span>
+        <label class="switch"><input id="set-sound" type="checkbox"><span class="slider"></span><em id="set-sound-label">On</em></label>
+      </div>
+      <div class="field">
+        <span>Volume</span>
+        <input id="set-volume" type="range" min="0" max="100" step="5" value="60">
+      </div>
+      <div class="info-box">
+        <b>Controls</b>
+        <p><b>Desktop:</b> WASD or arrow keys to move. Space, Shift, E or left click to dash. P or Esc to pause.</p>
+        <p><b>Phone / tablet:</b> left half of the screen is the move stick. Right half is the dash button.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== HOW TO PLAY ============================== -->
+  <section class="screen" id="scr-howto">
+    <div class="panel">
+      <button class="back" data-go="menu">← Back</button>
+      <h2>How to Play</h2>
+      <div class="howto">
+        <div class="howto-item"><span class="howto-ico">💎</span><div><b>Collect gems</b><p>Pick up blue gems for 1 point each. Golden gems are worth 5 points, but they disappear fast.</p></div></div>
+        <div class="howto-item"><span class="howto-ico">⚡</span><div><b>Dash into rivals</b><p>Dash pushes another player and makes them drop about 40% of their gems. Grab the loot!</p></div></div>
+        <div class="howto-item"><span class="howto-ico">💫</span><div><b>Watch out</b><p>A hit player is stunned for a moment. Dash again after the cooldown ring fills up.</p></div></div>
+        <div class="howto-item"><span class="howto-ico">⏱️</span><div><b>Beat the clock</b><p>When the timer hits zero, the player with the most gems wins. Ties share first place.</p></div></div>
+        <div class="howto-item"><span class="howto-ico">🎮</span><div><b>Desktop controls</b><p>Move: WASD or arrow keys. Dash: Space, Shift, E or left mouse click. Pause: P or Esc.</p></div></div>
+        <div class="howto-item"><span class="howto-ico">📱</span><div><b>Touch controls</b><p>Put your left thumb anywhere on the left half to move. Tap the right half (or the DASH button) to dash.</p></div></div>
+        <div class="howto-item"><span class="howto-ico">👑</span><div><b>Host tips</b><p>The host picks the arena and match length, starts the match, and can restart after the results.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== LOBBY ============================== -->
+  <section class="screen" id="scr-lobby">
+    <div class="lobby-wrap">
+      <header class="lobby-head">
+        <h2>Lobby</h2>
+        <div class="lobby-share">
+          <span>Share:</span><code id="lobby-url">—</code>
+          <button class="btn btn-small btn-secondary" id="lobby-copy" type="button">Copy</button>
+        </div>
+      </header>
+      <div class="lobby-grid">
+        <div class="card">
+          <div class="card-title">Players <span id="lobby-count" class="pill">1 / 8</span></div>
+          <div class="player-list" id="lobby-players"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Match settings</div>
+          <canvas id="lobby-map-preview" width="330" height="238" aria-label="Arena preview"></canvas>
+          <div class="map-name" id="lobby-map-name">Neon Square</div>
+          <div class="map-desc" id="lobby-map-desc"></div>
+          <label class="field"><span>Arena</span>
+            <select id="lobby-map"></select>
+          </label>
+          <label class="field"><span>Match length</span>
+            <select id="lobby-duration"></select>
+          </label>
+          <p class="hint" id="lobby-settings-hint"></p>
+        </div>
+      </div>
+      <div class="error hidden" id="lobby-error"></div>
+      <div class="lobby-actions">
+        <button class="btn btn-ghost" id="lobby-leave" type="button">Leave</button>
+        <button class="btn btn-secondary btn-lg hidden" id="lobby-ready" type="button">Ready</button>
+        <button class="btn btn-primary btn-lg hidden" id="lobby-start" type="button">Start Match</button>
+      </div>
+      <p class="hint center" id="lobby-wait-note"></p>
+    </div>
+  </section>
+
+  <!-- ============================== GAME ============================== -->
+  <section class="screen game-screen" id="scr-game">
+    <canvas id="game-canvas" aria-label="Game arena"></canvas>
+    <div id="hud">
+      <div id="hud-top">
+        <div id="hud-scores"></div>
+        <div id="hud-timer"><span id="hud-time">2:00</span><small id="hud-phase"></small></div>
+        <button id="hud-pause" type="button" aria-label="Pause">❚❚</button>
+      </div>
+    </div>
+    <div id="pause-menu" class="overlay hidden">
+      <div class="panel small">
+        <h2>Paused</h2>
+        <p class="hint">The match keeps running while this menu is open.</p>
+        <button class="btn btn-primary btn-lg" id="pause-resume" type="button">Resume</button>
+        <button class="btn btn-secondary" id="pause-sound" type="button">Sound: On</button>
+        <button class="btn btn-danger" id="pause-leave" type="button">Leave Match</button>
+      </div>
+    </div>
+    <div id="reconnect" class="overlay hidden">
+      <div class="panel small">
+        <div class="spinner big"></div>
+        <h2>Connection lost</h2>
+        <p class="hint" id="reconnect-text">Trying to reconnect to the host…</p>
+        <button class="btn btn-ghost" id="reconnect-leave" type="button">Leave to menu</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== RESULTS ============================== -->
+  <section class="screen" id="scr-results">
+    <div class="results-wrap">
+      <div class="results-banner"><span class="trophy" aria-hidden="true">🏆</span><span id="results-winner">Winner</span></div>
+      <div class="card results-card">
+        <div class="card-title">Final rankings</div>
+        <ol id="results-list" class="results-list"></ol>
+      </div>
+      <div class="results-actions">
+        <button class="btn btn-primary btn-lg hidden" id="results-again" type="button">Play Again</button>
+        <button class="btn btn-secondary btn-lg hidden" id="results-lobby" type="button">Return to Lobby</button>
+        <button class="btn btn-ghost" id="results-leave" type="button">Leave</button>
+      </div>
+      <p class="hint center hidden" id="results-wait">Waiting for the host to start the next match…</p>
+    </div>
+  </section>
+
+  <div id="toasts" aria-live="polite"></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
